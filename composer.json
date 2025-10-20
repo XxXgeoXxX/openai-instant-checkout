@@ -1,0 +1,48 @@
+{
+    "name": "angeo/module-openai-instant-checkout",
+    "version": "1.0.0",
+    "description": "Integrate Magento 2 with ChatGPT using the Agentic Commerce Protocol. Enable Instant Checkout and support AI-driven purchases through your custom Agentic Checkout API.",
+    "homepage": "https://angeo.dev/",
+    "support": {
+      "email": "support@angeo.dev"
+    },
+    "author": {
+        "name": "Ievgenii Gryshkun",
+        "email": "info@angeo.dev",
+        "homepage": "https://angeo.dev/"
+    },
+    "keywords": [
+        "magento2",
+        "magento 2 module",
+        "openai",
+        "chatgpt",
+        "ai checkout",
+        "agentic commerce",
+        "instant checkout",
+        "stripe payments",
+        "ecommerce ai",
+        "magento ai integration",
+        "chatgpt commerce",
+        "angeo"
+    ],
+    "type": "magento2-module",
+    "require": {
+        "magento/framework": "*",
+        "php": ">=8.3",
+        "stripe/stripe-payments": "^4.4"
+    },
+    "suggest": {
+        "angeo/module-openai-product-feed": "Use this module to sync Magento products with OpenAI agents for smarter AI-driven recommendations."
+    },
+    "license": [
+        "MIT"
+    ],
+    "autoload": {
+      "files": [
+          "registration.php"
+      ],
+    "psr-4": {
+      "Angeo\\OpenAiInstantCheckout\\": ""
+    }
+  }
+}

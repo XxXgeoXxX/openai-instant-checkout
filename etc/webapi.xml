@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route method="POST" url="/V1/checkout_sessions">
+        <service class="Angeo\OpenAiInstantCheckout\Api\CreateInstantCheckoutSessionInterface" method="execute"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route method="GET" url="/V1/checkout_sessions/:sessionId">
+        <service class="Angeo\OpenAiInstantCheckout\Api\GetInstantCheckoutSessionInterface" method="execute"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route method="POST" url="/V1/checkout_sessions/:sessionId">
+        <service class="Angeo\OpenAiInstantCheckout\Api\UpdateInstantCheckoutSessionInterface" method="execute"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route method="POST" url="/V1/checkout_sessions/:sessionId/complete">
+        <service class="Angeo\OpenAiInstantCheckout\Api\CompleteInstantCheckoutSessionInterface" method="execute"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route method="POST" url="/V1/checkout_sessions/:sessionId/cancel">
+        <service class="Angeo\OpenAiInstantCheckout\Api\CancelInstantCheckoutSessionInterface" method="execute"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

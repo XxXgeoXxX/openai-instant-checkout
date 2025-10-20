@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Angeo\OpenAiInstantCheckout\Api\CreateInstantCheckoutSessionInterface" type="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\CreateInstantCheckoutSession"/>
+    <preference for="Angeo\OpenAiInstantCheckout\Api\UpdateInstantCheckoutSessionInterface" type="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\UpdateInstantCheckoutSession"/>
+    <preference for="Angeo\OpenAiInstantCheckout\Api\GetInstantCheckoutSessionInterface" type="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\GetInstantCheckoutSession"/>
+    <preference for="Angeo\OpenAiInstantCheckout\Api\CompleteInstantCheckoutSessionInterface" type="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\CompleteInstantCheckoutSession"/>
+    <preference for="Angeo\OpenAiInstantCheckout\Api\CancelInstantCheckoutSessionInterface" type="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\CancelInstantCheckoutSession"/>
+
+    <preference for="Angeo\OpenAiInstantCheckout\Api\Data\InstantCheckoutSessionDataInterface" type="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\Data\InstantCheckoutSessionData"/>
+
+    <type name="Angeo\OpenAiInstantCheckout\Service\EnrichmentDataService">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="buyer" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\BuyerDataProvider</item>
+                <item name="fulfillment_options" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\FulfillmentOptionsDataProvider</item>
+                <item name="line_items" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\LineItemsDataProvider</item>
+                <item name="totals" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\TotalsDataProvider</item>
+                <item name="payment_data" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\PaymentProviderDataProvider</item>
+                <item name="messages" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\MessagesDataProvider</item>
+                <item name="links_data" xsi:type="object">Angeo\OpenAiInstantCheckout\DataProvider\Session\LinksDataProvider</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Angeo\OpenAiInstantCheckout\Model\CheckoutSessions\UpdateInstantCheckoutSession">
+        <arguments>
+            <argument name="resolvers" xsi:type="array">
+                <item name="fulfillment_option_id" xsi:type="object">Angeo\OpenAiInstantCheckout\Resolver\CheckoutSession\FulfillmentOptionIdResolver</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
